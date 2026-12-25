@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Parcours | Andy Ranaivoson{% endblock %}
+{% block content %}
+{% include "partials/page_banner.html" with title="Parcours" number="04" subtitle="Mes expériences et ma formation, saison après saison." %}
+
+<section class="page">
+  <div class="conteneur grille-deux">
+    <div>
+      <h2>Expériences</h2>
+      <ul class="chrono">
+        <li>
+          <span class="date">Mai – Juillet 2025</span>
+          <strong>Stagiaire Développeur Full-Stack</strong>
+          <span class="lieu">Préfecture de Police de Paris · Stage</span>
+          <p>
+            • Développement d'une solution web interne avec Django<br>
+            • Opérations CRUD avec validation et gestion d'erreurs<br>
+            • Participation aux revues de code et aux démonstrations produit
+          </p>
+        </li>
+        <li>
+          <span class="date">Janvier 2024 – Janvier 2025</span>
+          <strong>Vendeur prêt-à-porter</strong>
+          <span class="lieu">Rai MDG, Madagascar · Emploi</span>
+          <p>
+            • Gestion des commandes en ligne et animation de la page Facebook<br>
+            • Accueil des clients et gestion de l'inventaire des stocks
+          </p>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Formation</h2>
+      <ul class="chrono">
+        <li>
+          <span class="date">2026 – 2028 (en cours)</span>
+          <strong>BUT MMI, parcours Développement Web et Dispositifs Interactifs</strong>
+          <span class="lieu">Université Sorbonne Paris Nord · IUT de Bobigny</span>
+          <p>Front-end et back-end, applications web interactives, UI/UX, déploiement de services web.</p>
+          <p>Stratégie de communication </p>
+        </li>
+        <li>
+          <span class="date">2024 – 2026 (diplômé)</span>
+          <strong>BTS CIEL, option Informatique et Réseaux</strong>
+          <span class="lieu">Lycée Henri-Brisson · Vierzon</span>
+          <p>Web et bureau (C#, PHP), bases de données, administration Linux/Windows, programmation objet.</p>
+          <p> Réseaux (DHCP, IP, Cisco)</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

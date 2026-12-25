@@ -1,0 +1,340 @@
+/* ===== Pages intérieures ===== */
+
+/* bandeau de titre de chaque page */
+.banniere {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+  padding: clamp(2rem, 6vw, 4rem) 0 clamp(1.8rem, 5vw, 3rem);
+}
+
+.banniere h1 { margin: 0; }
+
+.banniere-texte {
+  max-width: 42rem;
+  margin: 0.6rem 0 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* gros numero de maillot en filigrane */
+.banniere-numero {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--police-titres);
+  font-size: clamp(6rem, 24vw, 15rem);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+
+.page {
+  padding: clamp(2rem, 6vw, 4rem) 0;
+}
+
+/* ----- grilles qui s'adaptent toutes seules ----- */
+
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1.5rem;
+}
+
+.grille-projets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+}
+
+.grille-deux {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+.grille-about {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .grille-deux { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  .grille-about { grid-template-columns: 1.5fr 1fr; gap: 3.5rem; }
+}
+
+/* ----- fiche joueur (à propos) ----- */
+
+.fiche {
+  background-color: var(--blanc);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  overflow: hidden;
+}
+
+.fiche-tete {
+  display: grid;
+  gap: 0.1rem;
+  padding: 1.2rem 1.4rem;
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+.fiche-tete strong {
+  font-family: var(--police-titres);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.fiche-corps { padding: 0.4rem 1.4rem 1.3rem; }
+.fiche-corps h3 { margin: 1.1rem 0 0.2rem; color: var(--vert); font-size: 1rem; letter-spacing: 0.08em; }
+.fiche-corps p { margin: 0; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.stat {
+  display: grid;
+  padding: 1rem 1.2rem;
+  background-color: var(--blanc);
+  border: 1px solid var(--bord);
+  border-left: 5px solid var(--citron);
+  border-radius: var(--rayon);
+}
+
+.stat strong {
+  font-family: var(--police-titres);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--vert-fonce);
+}
+
+.stat span { color: var(--gris); font-size: 0.95rem; }
+
+/* ----- compétences ----- */
+
+.ligne {
+  background-color: var(--blanc);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  overflow: hidden;
+}
+
+.ligne-tete {
+  padding: 1rem 1.3rem;
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+.ligne-tete h2 { margin: 0; font-size: 1.5rem; }
+
+.ligne-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1.3rem 0.8rem;
+}
+
+.ligne-liste li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--bord);
+}
+
+.ligne-liste li:last-child { border-bottom: none; }
+
+.ligne-sigle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--citron);
+  color: var(--vert-nuit);
+  font-family: var(--police-titres);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.ligne-liste small {
+  display: block;
+  color: var(--gris);
+  line-height: 1.3;
+}
+
+/* ----- projets : filtres ----- */
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.8rem;
+}
+
+.filtre {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.45rem 1.1rem;
+  color: var(--vert-fonce);
+  background-color: var(--blanc);
+  border: 1px solid var(--vert-fonce);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filtre:hover { background-color: var(--fond); }
+.filtre.actif { background-color: var(--vert-fonce); color: var(--blanc); }
+
+/* ----- parcours ----- */
+
+.chrono {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.4rem;
+  border-left: 3px solid var(--vert-fonce);
+}
+
+.chrono li {
+  position: relative;
+  margin-bottom: 1.8rem;
+}
+
+.chrono li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.4rem - 9px);
+  top: 0.3rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: var(--citron);
+  border: 3px solid var(--vert-fonce);
+}
+
+.chrono strong,
+.chrono span { display: block; }
+
+.chrono strong { font-size: 1.1rem; }
+.chrono .date { color: var(--vert); font-weight: 600; font-size: 0.9rem; }
+.chrono .lieu { color: var(--gris); }
+.chrono p { margin: 0.3rem 0 0; }
+
+/* ----- contact ----- */
+
+.coordonnees {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.coordonnees li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--bord);
+}
+
+.coordonnees span {
+  min-width: 5.5rem;
+  color: var(--gris);
+  font-weight: 600;
+}
+
+.coordonnees a { overflow-wrap: anywhere; }
+
+/* ----- détail d'un projet ----- */
+
+.detail {
+  max-width: 800px;
+}
+
+.grande-image {
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+.puces { padding-left: 1.2rem; }
+
+.galerie {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 0.8rem;
+}
+
+.miniature {
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: none;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.miniature img { display: block; width: 100%; }
+
+dialog {
+  max-width: min(92vw, 900px);
+  padding: 1rem;
+  border: none;
+  border-radius: var(--rayon);
+  text-align: center;
+}
+
+dialog::backdrop { background-color: rgba(10, 43, 32, 0.8); }
+dialog img { max-height: 70vh; }
+
+dialog button {
+  font-family: inherit;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  margin: 0.2rem;
+  color: var(--blanc);
+  background-color: var(--vert-fonce);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  font-weight: 600;
+}
+
+/* ----- 404 / 500 ----- */
+
+.page-erreur {
+  text-align: center;
+  padding: clamp(3rem, 12vw, 7rem) 1rem;
+}
+
+.gros-chiffre {
+  margin: 0;
+  font-family: var(--police-titres);
+  font-size: clamp(5rem, 24vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--vert);
+}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Hors-jeu ! | 404{% endblock %}
+{% block content %}
+<section class="page-erreur">
+  <p class="gros-chiffre">404</p>
+  <h1>Hors-jeu !</h1>
+  <p>Cette page n'existe pas (ou plus).</p>
+  <a class="bouton vert" href="{% url 'home' %}">Retour au terrain</a>
+</section>
+{% endblock %}

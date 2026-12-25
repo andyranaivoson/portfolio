@@ -1,0 +1,14 @@
+# À copier dans /etc/systemd/system/portfolio.service (adapter chemins et utilisateur)
+[Unit]
+Description=Portfolio Django (gunicorn)
+After=network.target postgresql.service
+
+[Service]
+User=portfolio
+WorkingDirectory=/srv/portfolio
+EnvironmentFile=/srv/portfolio/.env
+ExecStart=/srv/portfolio/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 2
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

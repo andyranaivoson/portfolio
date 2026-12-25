@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}À propos | Andy Ranaivoson{% endblock %}
+{% block content %}
+{% include "partials/page_banner.html" with title="À propos" number="01" subtitle="Qui je suis, ce que je fais et ce que j'aime." %}
+
+<section class="page">
+  <div class="conteneur grille-about">
+    <div class="texte">
+      <h2>Bonjour !</h2>
+      <p>Je m'appelle Andy, un passionné d'informatique, de développement, de football, de communication et de beaucoup d'autres choses.</p>
+      <p>J'étudie actuellement en 2ème année de BUT Métiers du Multimédia et de l'Internet à Bobigny, en spécialité développement.</p>
+
+      <h2>Mes compétences</h2>
+      <p>Je suis capable de m'adapter à différentes situations grâce à mes compétences en front et en back-end, mais aussi grâce à ma polyvalence dans la conception d'un produit multimédia. J'ai en effet de bonnes notions en communication, en infographie, en audiovisuel et en expérience utilisateur.</p>
+
+      <h2>Mes atouts</h2>
+      <p>Curieux depuis toujours, je m'intéresse à de nombreux domaines. J'essaie toujours de devenir meilleur dans ce que je fais et je persévère jusqu'à parvenir à mes objectifs. Ma créativité me permet de proposer des idées pour ne jamais me retrouver bloqué dans mon travail.</p>
+      <p>J'aime concevoir, passer du temps à prévoir les différentes étapes d'un projet et tout mettre en œuvre afin de le réaliser. J'aime résoudre des problèmes, m'investir pleinement dans un projet et je cherche toujours à aller plus loin et à accomplir le maximum.</p>
+
+      <h2>Recherche de stage</h2>
+      <p>À partir du 5 avril 2027, je souhaite trouver un stage dans le développement Web, d'applications ou de dispositifs interactifs idéalement pour une durée de 12 semaines. Je suis aussi très motivé pour des missions assez pointues côté client ou serveur, tout comme pour des missions variées qui font intervenir création et conception.</p>
+      <p>Si mon profil vous intéresse, contactez-moi !</p>
+
+      <p class="actions">
+        {% if profile.cv_file %}
+          <a class="bouton vert" href="{{ profile.cv_file.url }}" download>Télécharger mon CV</a>
+        {% endif %}
+        <a class="bouton contour" href="{% url 'contact' %}">Me contacter</a>
+      </p>
+    </div>
+
+    <aside class="fiche">
+      <div class="fiche-tete">
+        <span class="kicker">Fiche joueur</span>
+        <strong>Andy Ranaivoson</strong>
+        <span>Étudiant en développement web</span>
+      </div>
+      <div class="fiche-corps">
+        <h3>Formation actuelle</h3>
+        <p>BUT Métiers du Multimédia et de l'Internet, 2ème année, à Bobigny</p>
+        <h3>Objectifs</h3>
+        <p>Un stage en développement web, d'applications ou de dispositifs interactifs à partir du 5 avril 2027</p>
+        <h3>Hors du code</h3>
+        <ul class="pastilles">
+          <li>Football</li>
+          <li>Communication</li>
+          <li>Tennis</li>
+          <li>animés</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="conteneur stats">
+    {% for label, value in stats %}
+      <div class="stat"><strong>{{ value }}</strong><span>{{ label }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

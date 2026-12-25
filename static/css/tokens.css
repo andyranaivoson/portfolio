@@ -1,0 +1,21 @@
+/* Couleurs, polices et tailles du site*/
+:root {
+  --vert-nuit: #0a2b20;
+  --vert-fonce: #0f3d2e;
+  --vert: #17704f;
+  --vert-clair: #1d8660;
+  --citron: #d8f03d;
+
+  --fond: #f3f6ef;
+  --blanc: #ffffff;
+  --texte: #15231c;
+  --gris: #58675f;
+  --bord: #d9e1d6;
+
+  --police-titres: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --police-texte: 'Barlow', Arial, sans-serif;
+
+  --rayon: 12px;
+  --largeur: 1080px;
+  --ombre: 0 2px 10px rgba(10, 43, 32, 0.08);
+}

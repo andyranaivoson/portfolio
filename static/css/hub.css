@@ -1,0 +1,310 @@
+/* ===== Page d'accueil : le terrain ===== */
+
+.page-hub {
+  background-color: var(--vert-nuit);
+}
+
+/* ----- en-tête ----- */
+
+.hub-entete {
+  background-color: var(--vert-nuit);
+  color: var(--blanc);
+}
+
+.hub-contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 1.3rem clamp(1rem, 4vw, 2.5rem);
+}
+
+.hub-identite {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 3vw, 1.6rem);
+  min-width: 0;
+}
+
+.hub-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(3.4rem, 12vw, 5.5rem);
+  aspect-ratio: 1;
+  border: 2px solid var(--blanc);
+  font-family: var(--police-titres);
+  font-size: clamp(1.5rem, 5vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.hub-nom {
+  margin: 0;
+  font-size: clamp(1.9rem, 1rem + 5vw, 3.8rem);
+  overflow-wrap: anywhere;
+}
+
+.hub-pastilles {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hub-pastilles li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  background-color: var(--citron);
+}
+
+.hub-pastilles .pastille-hash {
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  background-color: var(--citron);
+  color: var(--vert-nuit);
+  font-weight: 700;
+}
+
+.hub-pastilles .pastille-hash::before { display: none; }
+
+.hub-droite {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: flex-start;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hub-metier {
+  margin: 0;
+  font-family: var(--police-titres);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.hub-droite .bouton {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .hub-contenu {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+
+  .hub-droite {
+    flex: none;
+    max-width: 22rem;
+    padding: 0 0 0 2.5rem;
+    border-top: none;
+    border-left: 2px solid rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* ----- terrain ----- */
+
+.terrain {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 0 3.5rem;
+  background: repeating-linear-gradient(90deg, #17704f 0 90px, #1a7a56 90px 180px);
+  overflow: hidden;
+}
+
+/* lignes du terrain : touche + ligne médiane */
+.lignes {
+  position: absolute;
+  inset: 14px;
+  border: 3px solid rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+.lignes::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.astuce {
+  position: relative;
+  margin: 1.2rem 0 0;
+  padding: 0.3rem 1rem;
+  background-color: var(--vert-nuit);
+  color: var(--citron);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* zone carrée où tournent les bulles : s'adapte à la largeur de l'écran */
+.orbite {
+  position: relative;
+  width: min(92vw, 620px);
+  aspect-ratio: 1;
+  margin: 1rem auto 0;
+}
+
+.orbite::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 2px dashed rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+}
+
+.cercle-central {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+}
+
+.joueur {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: clamp(4px, 1.2vw, 8px) solid var(--blanc);
+  border-radius: 50%;
+  background-color: var(--vert-nuit);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.joueur img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.joueur-vide {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--citron);
+  font-family: var(--police-titres);
+  font-size: clamp(2rem, 9vw, 4.5rem);
+  font-weight: 700;
+}
+
+/* ----- bulles de navigation ----- */
+
+.bulle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 19%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  color: var(--vert-nuit);
+  text-decoration: none;
+  animation: apparition 0.5s ease both;
+  animation-delay: var(--d);
+}
+
+.bulle:hover { color: var(--vert-nuit); }
+
+.bulle-rond {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background-color: var(--blanc);
+  border-radius: 50%;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.bulle-rond svg {
+  width: 48%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bulle:hover .bulle-rond,
+.bulle:focus-visible .bulle-rond {
+  transform: scale(1.1);
+  background-color: var(--citron);
+}
+
+/* petit numéro de maillot */
+.maillot {
+  position: absolute;
+  right: -6%;
+  top: -6%;
+  display: grid;
+  place-items: center;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--citron);
+  border: 2px solid var(--vert-nuit);
+  font-family: var(--police-titres);
+  font-size: clamp(0.8rem, 2.6vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.bulle-nom {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0.4rem;
+  color: var(--blanc);
+  font-family: var(--police-titres);
+  font-size: clamp(0.8rem, 2.9vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+@keyframes apparition {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulle { animation: none; }
+  .bulle-rond, .bouton { transition: none; }
+}
+
+@media (max-width: 420px) {
+  .lignes { inset: 8px; }
+  .bulle { width: 20%; }
+  .astuce { font-size: 0.75rem; }
+}

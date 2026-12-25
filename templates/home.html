@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block body_class %}page-hub{% endblock %}
+
+{% block header %}
+<header class="hub-entete">
+  <div class="hub-contenu">
+    <div class="hub-identite">
+      <span class="hub-logo">A.R</span>
+      <div>
+        <h1 class="hub-nom">Andy Ranaivoson</h1>
+        <ul class="hub-pastilles">
+          <li class="pastille-hash">#dev</li>
+          {% for skill in dev_skills %}<li>{{ skill.name }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="hub-droite">
+      <p class="hub-metier">développeur Full-stack</p>
+      <a class="bouton citron" href="{% url 'contact' %}">Je recherche un stage/alternance !</a>
+    </div>
+  </div>
+</header>
+<div class="bande"></div>
+{% endblock %}
+
+{% block content %}
+<section class="terrain">
+  <div class="lignes"></div>
+  <p class="astuce">Choisis ta zone sur le terrain</p>
+
+  <div class="orbite">
+    <div class="cercle-central"></div>
+
+    <div class="joueur">
+      {% if profile.photo %}
+        <img src="{{ profile.photo.url }}" alt="{{ profile.photo_alt|default:profile.full_name }}" width="400" height="400">
+      {% else %}
+        <span class="joueur-vide">A.R</span>
+      {% endif %}
+    </div>
+
+    <a class="bulle" style="--x:50%; --y:14%; --d:0.1s" href="{% url 'about' %}">
+      <span class="bulle-rond">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </span>
+      <span class="maillot">1</span>
+      <span class="bulle-nom">À propos</span>
+    </a>
+
+    <a class="bulle" style="--x:83%; --y:39%; --d:0.2s" href="{% url 'skills' %}">
+      <span class="bulle-rond">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg>
+      </span>
+      <span class="maillot">2</span>
+      <span class="bulle-nom">Compétences</span>
+    </a>
+
+    <a class="bulle" style="--x:71%; --y:79%; --d:0.3s" href="{% url 'projects' %}">
+      <span class="bulle-rond">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </span>
+      <span class="maillot">3</span>
+      <span class="bulle-nom">Projets</span>
+    </a>
+
+    <a class="bulle" style="--x:29%; --y:79%; --d:0.4s" href="{% url 'experience' %}">
+      <span class="bulle-rond">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>
+      </span>
+      <span class="maillot">4</span>
+      <span class="bulle-nom">Parcours</span>
+    </a>
+
+    <a class="bulle" style="--x:17%; --y:39%; --d:0.5s" href="{% url 'contact' %}">
+      <span class="bulle-rond">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </span>
+      <span class="maillot">5</span>
+      <span class="bulle-nom">Contact</span>
+    </a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+<article class="projet" data-category="{{ project.category }}">
+  <a class="projet-image" href="{{ project.get_absolute_url }}">
+    {% if project.image %}
+      <img src="{{ project.image.url }}" alt="{{ project.image_alt|default:project.title }}" loading="lazy" width="640" height="400">
+    {% else %}
+      <span class="projet-vide">&#9917;</span>
+    {% endif %}
+  </a>
+  <div class="projet-corps">
+    <p class="etiquette">{{ project.get_category_display }}</p>
+    <h3><a href="{{ project.get_absolute_url }}">Andy Ranaivoson</a></h3>
+    <p>{{ project.description }}</p>
+    <ul class="pastilles">
+      {% for tech in project.technologies.all %}<li>{{ tech.name }}</li>{% endfor %}
+    </ul>
+    <p class="projet-liens">
+      <a href="{{ project.get_absolute_url }}">Voir le projet &rarr;</a>
+      {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener">Code</a>{% endif %}
+    </p>
+  </div>
+</article>

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Contact | Andy Ranaivoson{% endblock %}
+{% block content %}
+{% include "partials/page_banner.html" with title="Contact" number="05" subtitle="Une alternance, un stage, une question : écris-moi." %}
+
+<section class="page">
+  <div class="conteneur grille-deux">
+    <div>
+      <h2>Mes coordonnées</h2>
+      <ul class="coordonnees">
+        <li><span>Mail</span><a href="mailto:andyranaivoson.pro@gmail.com">andyranaivoson.pro@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/andy-ranaivoson-a7691b331/" target="_blank" rel="noopener">Mon profil</a></li>        {% if profile.github_url %}<li><span>GitHub</span><a href="{{ profile.github_url }}" target="_blank" rel="noopener">Mon GitHub</a></li>{% endif %}
+      </ul>
+    </div>
+
+    <div class="formulaire">
+      <h2>Envoyer un message</h2>
+
+      {% for message in messages %}
+        <p class="message {{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+
+      <form method="post" action="{% url 'contact' %}" novalidate>
+        {% csrf_token %}
+
+        <div class="piege">
+          <label for="id_website">Ne pas remplir</label>
+          <input type="text" name="website" id="id_website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label for="id_name">Nom</label>
+        {{ contact_form.name }}
+        <p class="erreur">{{ contact_form.name.errors.0 }}</p>
+
+        <label for="id_email">E-mail</label>
+        {{ contact_form.email }}
+        <p class="erreur">{{ contact_form.email.errors.0 }}</p>
+
+        <label for="id_subject">Objet</label>
+        {{ contact_form.subject }}
+        <p class="erreur">{{ contact_form.subject.errors.0 }}</p>
+
+        <label for="id_message">Message</label>
+        {{ contact_form.message }}
+        <p class="erreur">{{ contact_form.message.errors.0 }}</p>
+
+        <button class="bouton vert" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

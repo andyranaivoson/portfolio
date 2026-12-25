@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Projets | Andy Ranaivoson{% endblock %}
+{% block content %}
+{% include "partials/page_banner.html" with title="Projets" number="03" subtitle="Ce que j'ai construit, en cours ou en cours d'apprentissage." %}
+
+<section class="page">
+  <div class="conteneur">
+    <div class="filtres">
+      <button type="button" class="filtre actif" data-filtre="all">Tous</button>
+      <button type="button" class="filtre" data-filtre="app">Applications</button>
+      <button type="button" class="filtre" data-filtre="design">Design et UX</button>
+    </div>
+
+    <div class="grille-projets">
+
+      <article class="projet" data-category="app">
+        <div class="projet-image">
+          <span class="projet-vide">&#127957;</span>
+        </div>
+        <div class="projet-corps">
+          <p class="etiquette">Application · BTS CIEL</p>
+          <h3>Aire de repos connectée</h3>
+          <p>
+            Application de gestion de camping en C# WinForms avec une base MySQL (requêtes SQL, CRUD).
+            Communication ESP32 / RS485 avec un capteur infrarouge Grove pour automatiser la barrière.
+            Contrôles de saisie et tests des scénarios de réservation et d'ouverture de la barrière.
+          </p>
+          <ul class="pastilles">
+            <li>C#</li>
+            <li>MySQL</li>
+            <li>ESP32</li>
+            <li>RS485</li>
+            <li>PhPMyAdmin</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="projet" data-category="design">
+        <div class="projet-image">
+          <span class="projet-vide">&#127912;</span>
+        </div>
+        <div class="projet-corps">
+          <p class="etiquette">Design et StratUX · BUT MMI</p>
+          <h3>Educati'ON</h3>
+          <p>
+            Wireframes et maquettes Figma (mobile et ordinateur), stratégie de communication
+            et analyse des concurrents.
+          </p>
+          <ul class="pastilles">
+            <li>Figma</li>
+            <li>UI / UX</li>
+            <li>Communication</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="projet" data-category="design">
+        <div class="projet-image">
+          <span class="projet-vide">&#127912;</span>
+        </div>
+        <div class="projet-corps">
+          <p class="etiquette">Design et UX · BUT MMI</p>
+          <h3>IUT Bobigny Alumni</h3>
+          <p>
+            Wireframes, maquettes Figma, arborescence du site, parcours utilisateur
+            et paramètres de visibilité.
+          </p>
+          <ul class="pastilles">
+            <li>Figma</li>
+            <li>UI / UX</li>
+            <li>Arborescence</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

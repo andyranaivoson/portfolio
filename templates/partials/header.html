@@ -1,0 +1,23 @@
+<header class="entete">
+  <div class="entete-contenu">
+    <a class="logo" href="{% url 'home' %}">
+      <span class="logo-carre">A.R</span>
+      <span class="logo-nom">Andy Ranaivoson</span>
+    </a>
+
+    <button id="burger" class="burger" type="button" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+      <b class="sr">Menu</b>
+    </button>
+
+    <nav id="menu" class="menu">
+      <a href="{% url 'home' %}" class="{% if active == 'home' %}actif{% endif %}">Terrain</a>
+      <a href="{% url 'about' %}" class="{% if active == 'about' %}actif{% endif %}">À propos</a>
+      <a href="{% url 'skills' %}" class="{% if active == 'skills' %}actif{% endif %}">Compétences</a>
+      <a href="{% url 'projects' %}" class="{% if active == 'projects' %}actif{% endif %}">Projets</a>
+      <a href="{% url 'experience' %}" class="{% if active == 'experience' %}actif{% endif %}">Parcours</a>
+      <a href="{% url 'contact' %}" class="{% if active == 'contact' %}actif{% endif %}">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="bande"></div>

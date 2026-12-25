@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Compétences | Andy Ranaivoson{% endblock %}
+{% block content %}
+{% include "partials/page_banner.html" with title="Compétences" number="02" subtitle="Mon équipe technique : chaque ligne a son rôle." %}
+
+<section class="page">
+  <div class="conteneur grille-cartes">
+    {% for line in skill_lines %}
+      <article class="ligne">
+        <header class="ligne-tete">
+          <span class="kicker">{{ line.role }}</span>
+          <h2>{{ line.label }}</h2>
+        </header>
+        <ul class="ligne-liste">
+          {% for skill in line.skills %}
+            <li>
+              <span class="ligne-sigle">{{ skill.badge }}</span>
+              <span>
+                <strong>{{ skill.name }}</strong>
+                <small>{{ skill.description }}</small>
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      </article>
+    {% empty %}
+      <p>Pas encore de compétences. Ajoute-les dans l'admin.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

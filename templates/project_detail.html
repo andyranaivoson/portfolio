@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}coucou | Andy Ranaivoson{% endblock %}
+{% block meta_description %}{{ project.description }}{% endblock %}
+{% block content %}
+{% include "partials/page_banner.html" with title=project.title number="03" kicker=project.get_category_display subtitle=project.description %}
+
+<article class="page">
+  <div class="conteneur detail">
+    <p><a href="{% url 'projects' %}">&larr; Tous les projets</a></p>
+
+    <ul class="pastilles">
+      {% for tech in project.technologies.all %}<li>{{ tech.name }}</li>{% endfor %}
+    </ul>
+
+    <p class="actions">
+      {% if project.live_url %}<a class="bouton vert" href="{{ project.live_url }}" target="_blank" rel="noopener">Voir le projet</a>{% endif %}
+      {% if project.github_url %}<a class="bouton contour" href="{{ project.github_url }}" target="_blank" rel="noopener">Voir le code</a>{% endif %}
+    </p>
+
+    {% if project.image %}
+      <img class="grande-image" src="{{ project.image.url }}" alt="{{ project.image_alt|default:project.title }}" width="1200" height="675">
+    {% endif %}
+
+    {% if project.long_description %}<h2>Présentation</h2><p>{{ project.long_description|linebreaksbr }}</p>{% endif %}
+    {% if project.objectives %}<h2>Objectifs</h2><p>{{ project.objectives|linebreaksbr }}</p>{% endif %}
+    {% if project.problem_statement %}<h2>Problématique</h2><p>{{ project.problem_statement|linebreaksbr }}</p>{% endif %}
+    {% if project.feature_list %}<h2>Fonctionnalités</h2><ul class="puces">{% for item in project.feature_list %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+    {% if project.challenges %}<h2>Difficultés rencontrées</h2><p>{{ project.challenges|linebreaksbr }}</p>{% endif %}
+    {% if project.solutions %}<h2>Solutions apportées</h2><p>{{ project.solutions|linebreaksbr }}</p>{% endif %}
+
+    {% if project.gallery.all %}
+      <h2>Images</h2>
+      <ul class="galerie">
+        {% for img in project.gallery.all %}
+          <li>
+            <button type="button" class="miniature" data-full="{{ img.image.url }}" data-alt="{{ img.alt_text }}" data-caption="{{ img.caption }}">
+              <img src="{{ img.image.url }}" alt="{{ img.alt_text }}" loading="lazy" width="400" height="250">
+            </button>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <dialog id="lightbox">
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption"></p>
+        <button type="button" data-lb="prev">Précédente</button>
+        <button type="button" data-lb="next">Suivante</button>
+        <button type="button" data-lb="close">Fermer</button>
+      </dialog>
+    {% endif %}
+
+    <p class="pager">
+      {% if previous_project %}<a href="{{ previous_project.get_absolute_url }}">&larr; {{ previous_project.title }}</a>{% else %}<span></span>{% endif %}
+      {% if next_project %}<a href="{{ next_project.get_absolute_url }}">{{ next_project.title }} &rarr;</a>{% endif %}
+    </p>
+  </div>
+</article>
+{% endblock %}
