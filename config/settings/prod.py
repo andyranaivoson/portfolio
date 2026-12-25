@@ -7,6 +7,10 @@ from .base import *  # noqa: F401,F403
 from .base import SECRET_KEY
 
 DEBUG = False
+ALLOWED_HOSTS = os.environ.get(
+    "ALLOWED_HOSTS",
+    "portfolio-xch1.onrender.com",
+).split(",")
 
 if not SECRET_KEY or SECRET_KEY == "change-me":
     raise ImproperlyConfigured("DJANGO_SECRET_KEY doit être défini dans l'environnement.")
